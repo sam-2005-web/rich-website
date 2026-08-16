@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>The Photo Genius Creative Studios</title>
+	<!-- Luxurious fonts: Playfair Display (headings) + Montserrat (body) -->
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<div class="logo">
+				<a href="#top" aria-label="The Photo Genius Creative Studios home">
+					<picture>
+						<source srcset="images/Black  White Minimal Simple Handwritten  Dynamic Studio Logo.svg" type="image/svg+xml">
+							<source srcset="images/logo_240w.png 240w, images/logo_120w.png 120w, images/logo_48w.png 48w" type="image/png">
+							<img src="images/logo_120w.png" alt="The Photo Genius Creative Studios logo" width="240">
+					</picture>
+				</a>
+			</div>
+			<nav class="main-nav">
+				<a href="#gallery">Gallery</a>
+				<a href="#services">Services</a>
+				<a href="#about">About</a>
+				<a href="#contact" class="cta">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero">
+			<div class="hero-inner container">
+				<p class="hero-tag">Fine Art • Lifestyle • Editorial</p>
+				<h1>The Photo Genius Creative Studios</h1>
+				<p class="lead">Luxury photography for discerning clients, crafted with elegance, intention, and timeless emotion.</p>
+				<div class="hero-actions">
+					<a href="#gallery" class="btn primary">View Portfolio</a>
+					<a href="#contact" class="btn secondary">Book a Session</a>
+				</div>
+			</div>
+		</section>
+
+		<section id="gallery" class="container gallery">
+			<h2>Featured Work</h2>
+			<div class="gallery-toolbar">
+				<div class="gallery-filters">
+					<button class="filter-btn active" data-filter="all">All</button>
+					<button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+					<button class="filter-btn" data-filter="branding">Branding & Product</button>
+					<button class="filter-btn" data-filter="photoshoot">Photoshoot</button>
+					<button class="filter-btn" data-filter="events">Events & Corporate</button>
+				</div>
+				<button id="toggleAdmin" class="admin-toggle">Manage Gallery</button>
+			</div>
+
+			<div id="adminPanel" class="admin-panel" hidden>
+				<h3>Manage Studio Content</h3>
+				<div class="admin-form">
+					<label>
+						Category
+						<select id="adminCategory">
+							<option value="lifestyle">Lifestyle</option>
+							<option value="branding">Branding & Product</option>
+							<option value="photoshoot">Photoshoot</option>
+							<option value="events">Events & Corporate</option>
+						</select>
+					</label>
+					<label>
+						Caption
+						<input type="text" id="adminCaption" placeholder="Short caption" />
+					</label>
+					<label>
+						Upload image
+						<input type="file" id="adminImage" accept="image/*" />
+					</label>
+					<button id="adminAddBtn" class="btn admin-add">Add Photo</button>
+				</div>
+
+				<div class="admin-about-editor">
+					<label>
+						About text
+						<textarea id="aboutEditor" rows="5" placeholder="Write a short story about your studio..."></textarea>
+					</label>
+					<button id="aboutSaveBtn" class="btn admin-add">Save About</button>
+				</div>
+				<div class="admin-reset-panel">
+					<button id="adminResetBtn" class="btn admin-reset">Reset Admin Password</button>
+					<p id="adminStatusMessage" class="admin-status-message" hidden></p>
+				</div>
+				<p class="admin-note">Photos and about text are stored on the server, and admin access is protected by server-side authentication.</p>
+			</div>
+
+			<div id="galleryGrid" class="gallery-grid"></div>
+		</section>
+
+	<!-- Lightbox Modal -->
+	<div id="lightbox" class="lightbox">
+		<div class="lightbox-content">
+			<button class="lightbox-close">&times;</button>
+			<img id="lightbox-image" src="" alt="Gallery image" class="lightbox-image">
+			<div class="lightbox-caption" id="lightbox-caption"></div>
+			<button class="lightbox-nav prev" id="lightbox-prev">❮</button>
+			<button class="lightbox-nav next" id="lightbox-next">❯</button>
+		</div>
+	</div>
+			<section id="services" class="container services">
+			<div class="section-heading">
+				<p class="section-eyebrow">What We Create</p>
+				<h2>Services Tailored for Timeless Impressions</h2>
+			</div>
+			<div class="services-grid">
+				<article class="service-card">
+					<h3>Weddings</h3>
+					<p>Elegant, cinematic coverage that preserves every heartfelt moment.</p>
+				</article>
+				<article class="service-card">
+					<h3>Lifestyle Photography</h3>
+					<p>Natural storytelling for personal brands, families, and refined portraits.</p>
+				</article>
+				<article class="service-card">
+					<h3>Branding & Product</h3>
+					<p>High-end visuals crafted to elevate products, launches, and identity.</p>
+				</article>
+				<article class="service-card">
+					<h3>Events & Corporate</h3>
+					<p>Premium documentation for galas, launches, conferences, and executive moments.</p>
+				</article>
+			</div>
+		</section>
+
+		<section id="about" class="container about">
+			<div class="section-heading">
+				<p class="section-eyebrow">Our Story</p>
+				<h2>Refined Photography with a Personal Touch</h2>
+			</div>
+			<div class="about-card">
+				<p id="aboutText">Professional photographer focused on elegant, timeless imagery. More content coming soon.</p>
+			</div>
+		</section>
+
+		<section id="contact" class="container contact">
+			<div class="section-heading">
+				<p class="section-eyebrow">Let’s Connect</p>
+				<h2>Begin Your Next Story</h2>
+			</div>
+			<div class="contact-wrapper">
+				<div class="contact-info">
+					<h3>Get in Touch</h3>
+					<p>Whether it is a wedding, brand launch, or editorial session, we are ready to create something unforgettable.</p>
+					<p><strong>Phone:</strong> <a href="tel:+233270077851">+233 270077851</a></p>
+					<p><strong>Message us:</strong> <a href="https://wa.me/233270077851" target="_blank" rel="noopener noreferrer">Click to chat on WhatsApp</a></p>
+				</div>
+				<div class="contact-form">
+					<label>
+						Your Name
+						<input type="text" id="clientName" placeholder="Enter your name">
+					</label>
+					<label>
+						Your Message
+						<textarea id="clientMessage" rows="4" placeholder="Tell us about your project"></textarea>
+					</label>
+					<a href="#" id="whatsappBtn" class="btn btn-whatsapp">Chat on WhatsApp</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<small>&copy; <span id="year"></span> The Photo Genius Creative Studios</small>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
